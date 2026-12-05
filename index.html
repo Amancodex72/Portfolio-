@@ -312,14 +312,92 @@ body.scrolled .pill{
   max-width:none;
   object-fit:contain;
   filter:drop-shadow(0 18px 28px #1b112140);
-  animation:pop .9s .2s both;
   mask-image:linear-gradient(to bottom,#000 88%,transparent 100%);
   -webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent 100%);
 }
-@keyframes pop{
-  from{opacity:0;transform:translateY(42px) scale(.97)}
+
+/* Opening Intro Curtain & Staggered Hero Reveal */
+html:not(.js) .intro{display:none}
+.intro{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 50% 42%,#34114c,#100616 74%);
+  transition:transform .72s cubic-bezier(.76,0,.24,1),opacity .45s ease .22s,visibility .75s;
+}
+.intro-inner{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.95rem;
+  text-align:center;
+  padding:1.5rem;
+}
+.intro-badge{
+  width:4.4rem;
+  height:4.4rem;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--gold),var(--camel));
+  color:var(--ink);
+  font:800 1.9rem/1 var(--display);
+  letter-spacing:-.04em;
+  box-shadow:0 0 0 8px #f2c14e1f,0 20px 45px #00000080;
+  animation:introPop .55s cubic-bezier(.22,1,.36,1) both;
+}
+.intro-label{
+  font:600 .84rem/1 var(--mono);
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--cream);
+  animation:introFade .5s .12s both;
+}
+.intro-bar{
+  width:150px;
+  height:3px;
+  border-radius:99px;
+  background:#ffffff1f;
+  overflow:hidden;
+}
+.intro-bar span{
+  display:block;
+  width:100%;
+  height:100%;
+  transform-origin:left center;
+  background:linear-gradient(90deg,var(--gold),var(--wine),var(--gold));
+  animation:introLoad .68s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes introPop{
+  from{opacity:0;transform:scale(.7) translateY(14px)}
   to{opacity:1;transform:none}
 }
+@keyframes introFade{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+@keyframes introLoad{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+body.ready .intro{
+  transform:translateY(-100%);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.js .top{opacity:0;transform:translateY(-18px);transition:opacity .6s ease .15s,transform .6s cubic-bezier(.22,1,.36,1) .15s}
+.js body.ready .top{opacity:1;transform:none}
+.js .hero{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .7s ease .08s,transform .75s cubic-bezier(.22,1,.36,1) .08s}
+.js body.ready .hero{opacity:1;transform:none}
+.js .hero-anim{opacity:0;transform:translateY(20px);transition:opacity .62s ease var(--d,.2s),transform .68s cubic-bezier(.22,1,.36,1) var(--d,.2s)}
+.js body.ready .hero-anim{opacity:1;transform:none}
+.js .portrait-arch{opacity:0;transform:translateY(28px) scaleY(.92);transform-origin:bottom center;transition:opacity .7s ease .24s,transform .8s cubic-bezier(.22,1,.36,1) .24s}
+.js body.ready .portrait-arch{opacity:1;transform:none}
+.js .me{opacity:0;transform:translateY(38px) scale(.96);transition:opacity .78s ease .34s,transform .85s cubic-bezier(.22,1,.36,1) .34s}
+.js body.ready .me{opacity:1;transform:none}
 
 /* Section Headers */
 .sec-eyebrow{
@@ -342,6 +420,7 @@ h2.big{
 
 /* Doors + Bento Panel */
 .panel{
+  overflow-x:clip;
   background:
     radial-gradient(600px 360px at 50% 0%,#26453f66,transparent 70%),
     var(--teal);
@@ -769,7 +848,7 @@ h2.big{
 .step::before{
   content:"";
   position:absolute;
-  left:calc(-2rem - 0px);
+  left:calc(-2rem - 1px);
   top:1.65rem;
   width:15px;
   height:15px;
@@ -852,29 +931,116 @@ footer a:hover{color:var(--gold)}
 
 /* Responsive */
 @media (max-width:920px){
-  .hero{grid-template-columns:1fr;padding:2.2rem 1.6rem 0;min-height:0}
-  .hero-copy{padding-bottom:.6rem}
-  .portrait-stage{height:380px;margin-bottom:0;margin-top:.6rem}
+  .hero{grid-template-columns:1fr;padding:2.2rem 1.5rem 0;min-height:0}
+  .hero-copy{padding-bottom:.4rem}
+  .portrait-stage{height:380px;width:min(100%,340px);margin-bottom:0;margin-top:.6rem}
+  .me{height:110%}
   .gates{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
   .bcard.skills,.bcard.exp,.bcard.edu{grid-column:span 12}
   .projects-grid{grid-template-columns:1fr}
 }
 @media (max-width:600px){
+  .wrap{padding:0 .85rem}
+  section{padding:2.1rem 0}
+  .top{top:.45rem;padding:.3rem 0 .6rem}
+  .pill{
+    flex-wrap:nowrap;
+    max-width:100%;
+    overflow-x:auto;
+    scrollbar-width:none;
+    gap:.12rem;
+    padding:.3rem .34rem;
+  }
+  .pill::-webkit-scrollbar{display:none}
+  .pill a:not(.brand-dot){
+    flex:none;
+    white-space:nowrap;
+    padding:.36rem .56rem;
+    font-size:.8rem;
+  }
+  .pill a.hire{margin-left:.08rem}
+  .hero{border-radius:1.5rem;padding:1.45rem 1.15rem 0;gap:1rem}
+  .status-pill{font-size:.78rem;padding:.32rem .72rem;margin-bottom:.85rem}
+  .hero h1{font-size:clamp(2.3rem,10.5vw,3.1rem)}
+  .line{margin-top:.75rem;gap:.5rem;font-size:1.15rem}
+  .key{min-width:0;width:100%;padding:.46rem .85rem;font-size:1.05rem}
+  .lede{margin:.95rem 0 1.2rem;font-size:.94rem;line-height:1.55}
+  .hero .btns{gap:.55rem}
+  .hero .btn{padding:.68rem 1.05rem;font-size:.88rem;white-space:nowrap}
+  .hero .btn.dot::after{width:22px;height:12px}
+  .hero-stats{margin-top:1.15rem;padding-top:.95rem;gap:.45rem}
+  .stat-chip{font-size:.77rem;padding:.28rem .65rem}
+  .portrait-stage{height:315px;width:min(100%,280px);margin-top:.4rem}
+  .portrait-arch{inset:20px 14px 0}
+  .me{height:114%}
+  .panel{border-radius:1.5rem;padding:2.1rem .95rem}
+  .panel-controls{gap:.55rem;margin-top:1.1rem}
+  .seg button,.open-all-btn{padding:.4rem .82rem;font-size:.82rem}
+  .gates{grid-template-columns:1fr;gap:1.35rem;margin-top:1.5rem}
+  .gate{max-width:276px}
+  .gframe{height:365px;border-radius:7.5rem 7.5rem 0 0}
+  .inside,.gleaf{inset:7px;border-radius:7.1rem 7.1rem 0 0}
+  .inside{padding:2.7rem .85rem .9rem}
+  .inside-tag{font-size:.66rem;margin-bottom:.25rem}
+  .inside h3{font-size:1.25rem;margin-bottom:.65rem}
+  .inside ul{gap:.4rem;font-size:.82rem;line-height:1.35}
+  .inside li{padding:.34rem .48rem}
+  .plate{top:40%;padding:.28rem .85rem;font-size:.92rem}
+  .gate[aria-expanded="true"] .gleaf{transform:rotateY(-102deg)}
+  .ghint{font-size:.8rem;margin-top:.55rem}
+  .bento{gap:.9rem;margin-top:1.5rem}
+  .bcard{padding:1.15rem;border-radius:1.1rem}
   .edu-grid{grid-template-columns:1fr}
-  .key{min-width:100%}
-  .panel{padding:2.4rem 1.1rem}
-  .pill a:not(.brand-dot){padding:.4rem .72rem;font-size:.86rem}
-  .portrait-stage{height:330px}
+  .projects-grid{gap:1.1rem;margin-top:1.6rem}
+  .pcard{padding:1rem;border-radius:1.4rem;gap:1rem}
+  .pframe{padding:.85rem;min-height:195px;border-radius:1rem}
+  .device-screen{transform:none!important;border-radius:.9rem}
+  .term-bar{padding:.45rem .7rem;font-size:.68rem}
+  .term-body{padding:.75rem .8rem .85rem;font-size:.7rem;line-height:1.45}
+  .pmeta h3{font-size:1.25rem}
+  .pmeta p{font-size:.9rem}
+  .github-banner{padding:1rem 1.1rem;gap:.75rem}
+  .github-banner .btn.gh{width:100%}
+  .steps-wrap{padding-left:1.55rem;margin-top:1.75rem}
+  .steps-rail{left:5px}
+  .steps{gap:1rem}
+  .step{padding:1rem 1.05rem;border-radius:1.05rem}
+  .step::before{width:13px;height:13px;left:calc(-1.55rem - 1px);top:1.25rem}
+  .step b{font-size:1.5rem}
+  .step p{font-size:.9rem}
+  .contact{border-radius:1.5rem;padding:2.3rem 1.1rem}
+  .loc-pill{font-size:.78rem;padding:.3rem .72rem}
+  .contact p{font-size:.94rem;margin-bottom:1.3rem}
+  .contact .btns{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:.58rem;
+    max-width:340px;
+    margin:0 auto;
+  }
+  .contact .btn{padding:.68rem .85rem;font-size:.88rem;width:100%}
+  footer{padding:1.1rem 0 2rem;font-size:.84rem}
+}
+@media (max-width:480px){
+  .brand-dot{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .js .rv{opacity:1;transform:none}
+  .intro{display:none!important}
+  .js .rv,.js .top,.js .hero,.js .hero-anim,.js .portrait-arch,.js .me{opacity:1!important;transform:none!important}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add("js");</script>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <div class="intro-badge">A</div>
+    <div class="intro-label">Aman · Portfolio</div>
+    <div class="intro-bar"><span></span></div>
+  </div>
+</div>
 <div class="wrap">
   <div class="top">
     <nav class="pill" aria-label="Main">
@@ -890,15 +1056,15 @@ footer a:hover{color:var(--gold)}
   <section id="home" style="padding-top:.5rem">
     <div class="hero">
       <div class="hero-copy">
-        <div class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to Entry-Level &amp; Internships · Ludhiana</div>
-        <h1>Hi, I’m Aman.</h1>
-        <div class="line"><span>I am a</span><span class="key" id="role" aria-live="polite">CSE Diploma Student</span></div>
-        <p class="lede">CSE diploma student with a strong base in programming concepts and real work experience in data entry and stock management. Eager to start my career and keep growing my skills.</p>
-        <div class="btns">
+        <div class="status-pill hero-anim" style="--d:.16s"><span class="status-dot" aria-hidden="true"></span>Open to Entry-Level &amp; Internships · Ludhiana</div>
+        <h1 class="hero-anim" style="--d:.24s">Hi, I’m Aman.</h1>
+        <div class="line hero-anim" style="--d:.32s"><span>I am a</span><span class="key" id="role" aria-live="polite">CSE Diploma Student</span></div>
+        <p class="lede hero-anim" style="--d:.40s">CSE diploma student with a strong base in programming concepts and real work experience in data entry and stock management. Eager to start my career and keep growing my skills.</p>
+        <div class="btns hero-anim" style="--d:.48s">
           <a class="btn dark dot" href="#contact">Start a project</a>
           <a class="btn soft" href="#story">My story</a>
         </div>
-        <div class="hero-stats" aria-label="Quick highlights">
+        <div class="hero-stats hero-anim" style="--d:.56s" aria-label="Quick highlights">
           <span class="stat-chip"><b>CSE Diploma</b> 2023–2026</span>
           <span class="stat-chip"><b>Ops &amp; Tally</b> Jan 2024–May 2025</span>
           <span class="stat-chip"><b>Core</b> C · Java · DBMS · HTML</span>
@@ -1178,6 +1344,16 @@ footer a:hover{color:var(--gold)}
 <script>
 (function(){
   var calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Opening intro reveal
+  function showPage(){
+    document.body.classList.add("ready");
+  }
+  if(calm){
+    showPage();
+  }else{
+    setTimeout(showPage,720);
+  }
 
   // Sticky navbar scroll state
   function onScroll(){
