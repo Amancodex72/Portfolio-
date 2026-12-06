@@ -17,9 +17,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05020a;color:var(--te
 
 .nw{position:absolute;inset:0;transition:opacity 1s}
 .go .nw{opacity:0}
-.name{position:absolute;top:50%;left:50%;translate:-50% -56%;display:flex;gap:.03em;font:800 clamp(4.5rem,27vw,14rem)/1 "Bricolage Grotesque",sans-serif;color:var(--cream);text-shadow:0 0 50px #f2c14e55;animation:dim 1.2s 2.5s both}
-.name span{display:inline-block;opacity:0;animation:letter 1.3s cubic-bezier(.2,.8,.2,1) both}
-.name span:nth-child(1){animation-delay:.5s}.name span:nth-child(2){animation-delay:.75s}.name span:nth-child(3){animation-delay:1s}.name span:nth-child(4){animation-delay:1.25s}
+.name{position:absolute;top:50%;left:50%;translate:-50% -56%;display:flex;gap:.03em;font:800 clamp(4.5rem,27vw,14rem)/1 "Bricolage Grotesque",sans-serif;color:var(--cream);text-shadow:0 0 50px #f2c14e55;animation:dim 1.2s 3.9s both}
+.name span{display:inline-block;opacity:0;animation:letter 1.3s cubic-bezier(.2,.8,.2,1) var(--d) both,var(--m) 1.3s ease-in-out 2.45s,wave 3.2s ease-in-out calc(3.8s + var(--d)) infinite}
+.name span:nth-child(1){--d:.5s;--m:mastiA}.name span:nth-child(2){--d:.75s;--m:mastiM}.name span:nth-child(3){--d:1s;--m:mastiM2}.name span:nth-child(4){--d:1.25s;--m:mastiN}
+/* masti: bahar wale A aur N jagah badalte hain, beech wale M aur A ek doosre ke upar se kudte hain, phir sab wapas apni jagah */
+@keyframes mastiA{0%{translate:0 0;rotate:0deg}50%{translate:2.2em -.7em;rotate:360deg}100%{translate:0 0;rotate:720deg}}
+@keyframes mastiN{0%{translate:0 0;rotate:0deg}50%{translate:-2.2em .35em;rotate:-360deg}100%{translate:0 0;rotate:-720deg}}
+@keyframes mastiM{0%{translate:0 0;rotate:0deg}50%{translate:.75em -.5em;rotate:-180deg}100%{translate:0 0;rotate:-360deg}}
+@keyframes mastiM2{0%{translate:0 0;rotate:0deg}50%{translate:-.75em .3em;rotate:180deg}100%{translate:0 0;rotate:360deg}}
+@keyframes wave{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -.07em;rotate:-1.5deg}}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.go .card h1{animation:drift 4s ease-in-out 1.6s infinite}
+.go .key{animation:drift 4s ease-in-out 2.2s infinite}
 @keyframes letter{from{opacity:0;filter:blur(30px);transform:scale(2.4) translateY(40px)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes dim{to{opacity:.3;transform:scale(1.06)}}
 .beam{position:absolute;top:0;bottom:0;left:0;width:28%;background:linear-gradient(90deg,transparent,#ffffff26,transparent);transform:skewX(-20deg) translateX(-250%);animation:beam 1.8s 1.7s ease-in-out both}
@@ -35,7 +44,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05020a;color:var(--te
 .lede{max-width:40ch;margin:1.2rem 0;color:#4a3a45;font-size:1rem}
 .btn{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;font-weight:600;background:var(--ink);color:var(--cream)}
 
-.photo{position:absolute;z-index:2;left:50%;translate:-50% 0;bottom:0;height:min(80vh,760px);max-width:94vw;object-fit:contain;object-position:bottom;opacity:0;animation:front 1.7s 2.6s cubic-bezier(.15,.85,.25,1) both;transition:height 1.4s cubic-bezier(.2,.8,.2,1),bottom 1.4s cubic-bezier(.2,.8,.2,1),left 1.4s cubic-bezier(.2,.8,.2,1)}
+.photo{position:absolute;z-index:2;left:50%;translate:-50% 0;bottom:0;height:min(80vh,760px);max-width:94vw;object-fit:contain;object-position:bottom;opacity:0;animation:front 1.6s 4s cubic-bezier(.15,.85,.25,1) both;transition:height 1.4s cubic-bezier(.2,.8,.2,1),bottom 1.4s cubic-bezier(.2,.8,.2,1),left 1.4s cubic-bezier(.2,.8,.2,1)}
 @keyframes front{from{opacity:0;transform:scale(2.7) translateY(10%);filter:blur(20px) drop-shadow(0 30px 50px #000)}to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 30px 50px #000a)}}
 .go .photo{bottom:3rem;height:40vh}
 
@@ -48,7 +57,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05020a;color:var(--te
   .card .copy{max-width:52%}
   .go .photo{left:calc(50% + min(94vw,1080px)*.23);bottom:calc(50% - var(--ch)/2);height:calc(var(--ch)*.98)}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.name span,.photo,.card,.p{opacity:1;filter:none;transform:none}}
 </style>
 </head>
 <body>
@@ -76,11 +84,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05020a;color:var(--te
     setTimeout(function(){location.replace(NEXT);},750);
   }
   document.getElementById("skip").addEventListener("click",leave);
-  var calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(calm){leave();return;}
-  setTimeout(function(){root.classList.add("go");},4900);
-  setTimeout(leave,7600);
+  setTimeout(function(){root.classList.add("go");},6000);
+  setTimeout(leave,8700);
 })();
 </script>
 </body>
-  </html>
+    </html>
